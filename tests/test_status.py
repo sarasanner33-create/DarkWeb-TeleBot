@@ -1,3 +1,4 @@
+cat <<'EOF' > tests/test_status.py
 import unittest
 from unittest.mock import AsyncMock, MagicMock, patch
 from status import BotStatusTracker
@@ -42,3 +43,9 @@ class TestBotStatusTracker(unittest.IsolatedAsyncioTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+EOF
+
+PYTHONPATH=. python -m unittest discover -s tests -v
+git add tests/test_status.py
+git commit -m "Fix StopIteration in test_status monotonic mock"
+git push
