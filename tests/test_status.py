@@ -1,4 +1,4 @@
-cat <<'EOF' > tests/test_status.py
+cat << 'EOF' > tests/test_status.py
 import unittest
 from unittest.mock import AsyncMock, MagicMock, patch
 from status import BotStatusTracker
@@ -19,7 +19,6 @@ class TestBotStatusTracker(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(tracker.total_alerts_sent, 2)
         self.assertEqual(tracker.total_cycles, 3)
 
-        # Second consecutive success should not report recovery again
         self.assertFalse(tracker.record_success(alerts_sent_this_cycle=0))
 
     async def test_sends_recovery_and_periodic_status_messages(self) -> None:
@@ -44,8 +43,3 @@ class TestBotStatusTracker(unittest.IsolatedAsyncioTestCase):
 if __name__ == "__main__":
     unittest.main()
 EOF
-
-PYTHONPATH=. python -m unittest discover -s tests -v
-git add tests/test_status.py
-git commit -m "Fix StopIteration in test_status monotonic mock"
-git push
